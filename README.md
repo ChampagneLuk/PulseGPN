@@ -1,7 +1,5 @@
 # PulseGPN: Kernel-Level Gamer Private Network & Low-Latency Multipath Routing Engine
 
-## Architectural Specification and Technical Reference Manual (v1.0.0-PRO)
-
 ### Abstract
 **PulseGPN** is an independent, high-performance Gamer Private Network (GPN) implementation, Windows NT kernel traffic shaper, and multi-protocol route optimizer engineered for competitive online gaming. Operating natively on Win32, IPHLPAPI, and Windows Filtering Platform (WFP) interfaces, PulseGPN delivers hardware-level Quality of Service (QoS DSCP 46 Expedited Forwarding), real-time parallel ICMP/TCP jitter-matrix evaluation across 35 global datacenters, sub-20ms multi-volume installed game discovery, application-specific firewall isolation (`program=` ALE boundary enforcement), and user-space multipath BLAKE2b datagram deduplication over redundant network paths.
 
