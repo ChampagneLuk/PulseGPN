@@ -1,15 +1,55 @@
 # -*- mode: python ; coding: utf-8 -*-
 
+import os
+
+base_dir = os.path.abspath(SPECPATH)
+datas = []
+storage_db = os.path.join(base_dir, 'storage.db')
+if os.path.isfile(storage_db):
+    datas.append((storage_db, '.'))
+
+icon_path = os.path.join(base_dir, 'assets', 'pulsegpn.ico')
+if os.path.isfile(icon_path):
+    datas.append((icon_path, 'assets'))
+
 a = Analysis(
-    ['C:/Users/Administrator/Desktop/PulseGPN/PulseGPN.py'],
-    pathex=[],
+    [os.path.join(base_dir, 'PulseGPN.py')],
+    pathex=[base_dir],
     binaries=[],
-    datas=[],
-    hiddenimports=['queue', 'psutil', 'ctypes', 'pystray', 'PIL', 'PIL._imagingtk', 'PIL.Image', 'PIL.ImageDraw'],
+    datas=datas,
+    hiddenimports=[
+        'queue',
+        'psutil',
+        'ctypes',
+        'pystray',
+        'PIL',
+        'PIL._imagingtk',
+        'PIL.Image',
+        'PIL.ImageDraw',
+        'PIL.ImageTk',
+        'pulsegpn',
+        'pulsegpn.config',
+        'pulsegpn.network',
+        'pulsegpn.games',
+        'pulsegpn.tweaks',
+        'pulsegpn.ui_theme',
+        'pulsegpn.app',
+    ],
     hookspath=[],
     hooksconfig={},
     runtime_hooks=[],
-    excludes=[],
+    excludes=[
+        'numpy',
+        'scipy',
+        'matplotlib',
+        'pandas',
+        'pytest',
+        'unittest',
+        'pydoc',
+        'xmlrpc',
+        'setuptools',
+        'pkg_resources',
+    ],
     noarchive=False,
     optimize=0,
 )
@@ -34,5 +74,6 @@ exe = EXE(
     target_arch=None,
     codesign_identity=None,
     entitlements_file=None,
+    icon=icon_path if os.path.isfile(icon_path) else None,
     uac_admin=True,
 )
